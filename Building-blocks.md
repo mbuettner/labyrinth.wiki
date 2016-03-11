@@ -108,3 +108,32 @@ In the following we'll consider each three use cases for each of the six 2x2-blo
 - Loop body: `bacd`.
 - Terminates when: `d` gives a **positive** result.
 - Conditions: `a` must always give a **non-zero** result. `d` must also give a **non-zero** result.
+
+<!-- -->
+
+    "ab
+     cd
+     "
+
+#### Switch
+
+(Remember that the relevant value for the conditional is the one *after* applying `a`.)
+
+- Distinguishes between **zero** and **non-zero**.
+- Code applied to **zero**: `abdc`
+- Code applied to **non-zero**: `ac`
+- Conditions: on input zero `bdc` must give a **negative** result. On non-zero input, `c` must result in **zero**.
+
+#### CW loop
+
+- Always executes `abdc`.
+- Loop body: `abdc`.
+- Terminates when: `c` gives a **negative** result.
+- Conditions: `a` must result in **zero** when entering the loop, and in a **positive** result in every loop iteration. `c` must always give a **non-zero** result.
+
+#### CCW loop
+
+- Always executes: `ac`.
+- Loop body: `dbac`.
+- Terminates when: `c` results in **zero**.
+- Conditions: `a` must always give a **non-zero** result.
