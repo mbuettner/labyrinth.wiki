@@ -51,6 +51,8 @@ In the following we'll consider each three use cases for each of the six 2x2-blo
 - Terminates when: `b` results in a **positive** value.
 - Conditions: `a` must always result in a **non-zero** result. `b` must always result in a **non-zero** result.
 
+<!-- -->
+
     "ab
      cd"
 
