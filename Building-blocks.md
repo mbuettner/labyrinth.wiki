@@ -25,4 +25,33 @@ The full dynamics of each of these blocks can be incredibly complicated when we'
 
 In the following we'll consider each three use cases for each of the six 2x2-block setups.
 
+    "ab"
+     cd
+
+#### Switch
+
+(Remember that the relevant value for the conditional is the one *after* applying `a`.)
+
+- Distinguishes between **zero** and **non-zero**.
+- Code applied to **zero**: `ab`
+- Code applied to **non-zero**: `acdb`
+- Conditions: on input zero `b` must also result in **zero**. On non-zero input, `cdb` must result in a **positive** result for all non-zero inputs.
+
+#### CW loop
+
+- Always executes `ab`.
+- Loop body: `dcab`.
+- Terminates when: `b` results in **zero**.
+- Conditions: `a` must result in **zero** when entering the loop, and in a **positive** result in every loop iteration.
+
+#### CCW loop
+
+- Always executes: `acdb`.
+- Loop body: `acdb`.
+- Terminates when: `b` results in a **positive** value.
+- Conditions: `a` must always result in a **non-zero** result. `b` must always result in a **non-zero** result.
+
+    "ab
+     cd"
+
 *work in progress*
