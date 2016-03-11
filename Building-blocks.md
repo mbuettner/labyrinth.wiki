@@ -35,7 +35,7 @@ In the following we'll consider each three use cases for each of the six 2x2-blo
 - Distinguishes between **zero** and **non-zero**.
 - Code applied to **zero**: `ab`
 - Code applied to **non-zero**: `acdb`
-- Conditions: on input zero `b` must also result in **zero**. On non-zero input, `cdb` must result in a **positive** result for all non-zero inputs.
+- Conditions: on input zero `b` must also result in **zero**. On non-zero input, `cdb` must result in a **positive** result.
 
 #### CW loop
 
@@ -49,11 +49,62 @@ In the following we'll consider each three use cases for each of the six 2x2-blo
 - Always executes: `acdb`.
 - Loop body: `acdb`.
 - Terminates when: `b` results in a **positive** value.
-- Conditions: `a` must always result in a **non-zero** result. `b` must always result in a **non-zero** result.
+- Conditions: `a` must always give a **non-zero** result. `b` must always give a **non-zero** result.
 
 <!-- -->
 
     "ab
      cd"
 
-*work in progress*
+
+#### Switch
+
+(Remember that the relevant value for the conditional is the one *after* applying `a`.)
+
+- Distinguishes between **zero** and **non-zero**.
+- Code applied to **zero**: `abd`
+- Code applied to **non-zero**: `acd`
+- Conditions: on input zero `bd` must give a **negative** result. On non-zero input, `cd` must result in **zero**.
+
+#### CW loop
+
+- Always executes `abd`.
+- Loop body: `cabd`.
+- Terminates when: `d` results in something **negative**.
+- Conditions: `a` must result in **zero** when entering the loop, and in a **positive** result in every loop iteration. `d` must always give a **non-zero** result.
+
+#### CCW loop
+
+- Always executes: `acd`.
+- Loop body: `bacd`.
+- Terminates when: `d` results in **zero**.
+- Conditions: `a` must always give a **non-zero** result.
+
+<!-- -->
+
+    "ab
+     cd
+      "
+
+#### Switch
+
+(Remember that the relevant value for the conditional is the one *after* applying `a`.)
+
+- Distinguishes between **zero** and **non-zero**.
+- Code applied to **zero**: `abd`
+- Code applied to **non-zero**: `acd`
+- Conditions: on input zero `bd` must result in a **zero**. On non-zero input, `cd` must give a **positive** result.
+
+#### CW loop
+
+- Always executes `abd`.
+- Loop body: `cabd`.
+- Terminates when: `d` results in **zero**.
+- Conditions: `a` must result in **zero** when entering the loop, and in a **positive** result in every loop iteration.
+
+#### CCW loop
+
+- Always executes: `acd`.
+- Loop body: `bacd`.
+- Terminates when: `d` gives a **positive** result.
+- Conditions: `a` must always give a **non-zero** result. `d` must also give a **non-zero** result.
