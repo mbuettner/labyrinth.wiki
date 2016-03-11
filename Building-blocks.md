@@ -169,3 +169,32 @@ In the following we'll consider each three use cases for each of the six 2x2-blo
 - Skippable when `a` gives a **negative** result.
 - Terminates when: `a` gives a **positive** result.
 - Conditions: `a` must give a **positive** result when entering the loop, and a **non-zero** result in every loop iteration.
+
+<!-- -->
+
+      "
+    "ab
+     cd
+
+#### Switch
+
+(Remember that the relevant value for the conditional is the one *after* applying `a`.)
+
+- Distinguishes between **zero** and **non-zero**.
+- Code applied to **zero**: `ab`
+- Code applied to **non-zero**: `acdb`
+- Conditions: on input zero `b` must give a **negative** result. On non-zero input, `cdb` must result in **zero**.
+
+#### CW loop
+
+- Always executes `ab`.
+- Loop body: `dcab`.
+- Terminates when: `b` gives a **negative** result.
+- Conditions: `a` must result in **zero** when entering the loop, and in a **positive** result in every loop iteration. `b` must always give a **non-zero** result.
+
+#### CCW loop
+
+- Always executes: `acdb`.
+- Loop body: `acdb`.
+- Terminates when: `b` results in **zero**.
+- Conditions: `a` must always give a **non-zero** result.
