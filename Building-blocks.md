@@ -25,6 +25,29 @@ The full dynamics of each of these blocks can be incredibly complicated when we'
 
 In the following we'll consider each three use cases for each of the six 2x2-block setups.
 
+
+| Type | Branches | Conditions |
+| ---- | -------- | ---------- |
+| FL   | `0`: `b` | `b -> 0` |
+|      | `±`: `cdb` | `b -> +` |
+| | | |
+| FR   | `0`: `bd` | `d -> -` |
+|      | `±`: `cd` | `d -> 0` |
+| | | |
+| RL   | `0`: `bd` | `d -> 0` |
+|      | `±`: `cd` | `d -> +` |
+| | | |
+| RR   | `0`: `bdc` | `c -> -` |
+|      | `±`: `c` | `c -> 0` |
+| | | |
+| LL   | `-`: `()` | none |
+|      | `0`: `bdca` | `a -> 0` |
+|      | `+`: `cdba` | `a -> +` |
+| | | |
+| LR   | `0`: `b` | `b -> -` |
+|      | `±`: `cdb` | `b -> 0` |
+
+
     "ab"
      cd
 
